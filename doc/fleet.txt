@@ -1,0 +1,98 @@
+*fleet.txt*  Fleet colours for Neovim
+
+==============================================================================
+CONTENTS                                                    *fleet-contents*
+
+  1. Introduction ....................................... |fleet-introduction|
+  2. Usage ................................................... |fleet-usage|
+  3. Configuration ..................................... |fleet-configuration|
+  4. Palette ................................................. |fleet-palette|
+  5. License ................................................. |fleet-license|
+
+==============================================================================
+1. INTRODUCTION                                         *fleet-introduction*
+
+fleet-theme.nvim is a Neovim port of the Fleet themes for Zed:
+https://github.com/skarline/zed-fleet-themes
+
+Two variants are included:
+
+  `fleet-dark`          Fleet Dark
+  `fleet-light`         Fleet Light
+
+==============================================================================
+2. USAGE                                                       *fleet-usage*
+
+                                                        *:colorscheme-fleet*
+Use either colour scheme directly: >
+
+  :colorscheme fleet-dark
+  :colorscheme fleet-light
+<
+`fleet` follows 'background' (and |fleet-setup|'s `variant` option): >
+
+  :colorscheme fleet
+<
+From Lua: >
+
+  require("fleet").load("light")
+<
+The active variant is available as `require("fleet").variant`.
+
+                                                           *fleet-health*
+:checkhealth fleet reports the active variant, 'termguicolors' and the detected
+plugin integrations.
+
+==============================================================================
+3. CONFIGURATION                                       *fleet-configuration*
+
+                                                              *fleet-setup*
+Configure the plugin before loading a colourscheme: >
+
+  require("fleet").setup({
+    variant = nil,
+    transparent = false,
+    terminal_colors = true,
+    italic_comments = false,
+    overrides = {},
+    on_highlights = function(highlights, palette) end,
+    plugins = {
+      all = false,
+      auto = true,
+    },
+  })
+<
+Options:
+
+  variant           `"dark"` | `"light"` | `nil`
+                    Force a variant. When nil, `fleet` follows 'background'.
+  transparent       Keep the terminal background visible.
+  terminal_colors   Set |terminal_color_0| through |terminal_color_15|.
+  italic_comments   Draw comments in italics. Fleet uses upright comments.
+  overrides         Table of highlight groups to extend or replace. A string
+                    value links the group instead: >
+                      overrides = { CursorLineNr = "Title" }
+<
+  on_highlights     Function called with the highlight table and palette,
+                    before `overrides` are applied. Mutate the table in place.
+  plugins           Plugin integration settings:
+                      all    Generate every integration.
+                      auto   Detect installed plugins through lazy.nvim.
+                    Individual integrations can be forced on or off, e.g.
+                    `plugins = { blink = false, telescope = true }`.
+==============================================================================
+4. PALETTE                                                   *fleet-palette*
+
+Colours can be inspected from Lua: >
+
+  :lua =require("fleet").get_palette("dark")
+<
+They are also available through `require("fleet.palettes")`.
+
+==============================================================================
+5. LICENSE                                                   *fleet-license*
+
+MIT. Fleet and the Zed theme family are designed by JetBrains and Lihuen
+Molina respectively. See the upstream repository for details.
+
+vim:tw=78:ts=8:noet:ft=help:norl:
